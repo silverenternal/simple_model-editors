@@ -51,7 +51,15 @@
       { "command": "simple_model.openAgentsMd",      "title": "Open: AGENTS.md",                             "category": "simple_model", "icon": "$(file-text)" },
       { "command": "simple_model.openDevQueue",      "title": "Open: dev_queue.md",                           "category": "simple_model", "icon": "$(list-tree)" },
       { "command": "simple_model.refreshTree",       "title": "Refresh simple_model tree",                   "category": "simple_model", "icon": "$(refresh)" },
-      { "command": "simple_model.runPreFlight",      "title": "Pre-flight: regenerate AI context",            "category": "simple_model", "icon": "$(sync)" }
+      { "command": "simple_model.runPreFlight",      "title": "Pre-flight: regenerate AI context",            "category": "simple_model", "icon": "$(sync)" },
+      { "command": "simple_model.openArchitecture",  "title": "Open: architecture SPA",                      "category": "simple_model", "icon": "$(preview)" },
+      { "command": "simple_model.driftCheck",        "title": "Check: schema drift",                        "category": "simple_model", "icon": "$(diff)" },
+      { "command": "simple_model.lintCheck",         "title": "Check: lint struct.json",                    "category": "simple_model", "icon": "$(warning)" },
+      { "command": "simple_model.fixAll",            "title": "Fix: auto-repair lint + drift…",             "category": "simple_model", "icon": "$(tools)" },
+      { "command": "simple_model.checkImports",      "title": "Check: imports",                              "category": "simple_model", "icon": "$(references)" },
+      { "command": "simple_model.checkImpl",         "title": "Check: impl alignment",                      "category": "simple_model", "icon": "$(inspect)" },
+      { "command": "simple_model.checkAll",          "title": "Check: all (imports + impl)",                  "category": "simple_model", "icon": "$(checklist)" },
+      { "command": "simple_model.migrateSchema",     "title": "Migrate: schema version…",                   "category": "simple_model", "icon": "$(arrow-up)" }
     ],
     "viewsContainers": {
       "activitybar": [
@@ -179,6 +187,21 @@
         },
         {
           "command": "simple_model.runPreFlight",
+          "when": "view == simple_model.tree",
+          "group": "navigation"
+        },
+        {
+          "command": "simple_model.driftCheck",
+          "when": "view == simple_model.tree",
+          "group": "navigation"
+        },
+        {
+          "command": "simple_model.checkImports",
+          "when": "view == simple_model.tree",
+          "group": "navigation"
+        },
+        {
+          "command": "simple_model.checkImpl",
           "when": "view == simple_model.tree",
           "group": "navigation"
         }

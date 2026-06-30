@@ -25,6 +25,16 @@ import { registerClaimTodo } from './claimTodo';
 import { registerCompleteTodo } from './completeTodo';
 import { registerResetTodo } from './resetTodo';
 
+// Phase 3
+import { registerOpenArchitecture } from './openArchitecture';
+import { registerDriftCheck } from './driftCheck';
+import { registerLintCheck } from './lintCheck';
+import { registerFixAll } from './fixAll';
+import { registerCheckImports } from './checkImports';
+import { registerCheckImpl } from './checkImpl';
+import { registerCheckAll } from './checkAll';
+import { registerMigrateSchema } from './migrateSchema';
+
 export interface CommandDeps {
     cli: BootstrapCli;
     preflight: PreflightRunner;
@@ -52,4 +62,14 @@ export function registerCommands(ctx: vscode.ExtensionContext, deps: CommandDeps
     registerClaimTodo(ctx, deps);
     registerCompleteTodo(ctx, deps);
     registerResetTodo(ctx, deps);
+
+    // Phase 3
+    registerOpenArchitecture(ctx, deps);
+    registerDriftCheck(ctx, deps);
+    registerLintCheck(ctx, deps);
+    registerFixAll(ctx, deps);
+    registerCheckImports(ctx, deps);
+    registerCheckImpl(ctx, deps);
+    registerCheckAll(ctx, deps);
+    registerMigrateSchema(ctx, deps);
 }

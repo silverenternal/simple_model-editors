@@ -15,6 +15,16 @@ export const CMD = {
     openDevQueue:    'simple_model.openDevQueue',
     refreshTree:     'simple_model.refreshTree',
     runPreFlight:    'simple_model.runPreFlight',
+
+    // Phase 3
+    openArchitecture:'simple_model.openArchitecture',
+    driftCheck:      'simple_model.driftCheck',
+    lintCheck:       'simple_model.lintCheck',
+    fixAll:          'simple_model.fixAll',
+    checkImports:    'simple_model.checkImports',
+    checkImpl:       'simple_model.checkImpl',
+    checkAll:        'simple_model.checkAll',
+    migrateSchema:   'simple_model.migrateSchema',
 } as const;
 
 export type CommandId = typeof CMD[keyof typeof CMD];
