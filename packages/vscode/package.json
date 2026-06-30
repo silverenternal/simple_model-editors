@@ -1,0 +1,230 @@
+{
+  "name": "simple-model-vscode",
+  "displayName": "simple_model",
+  "description": "VSCode extension for simple_model: schema-driven code generation + AI workflow (claim/complete todos from struct.json).",
+  "version": "0.1.0",
+  "publisher": "simple-model",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/silverenternal/simple_model-editors.git"
+  },
+  "bugs": {
+    "url": "https://github.com/silverenternal/simple_model-editors/issues"
+  },
+  "homepage": "https://github.com/silverenternal/simple_model",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./dist/extension.js",
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "simple_model",
+    "bootstrap",
+    "schema-driven",
+    "code generation",
+    "AI workflow",
+    "todo"
+  ],
+  "activationEvents": [
+    "workspaceContains:struct.json"
+  ],
+  "mainBanner": {
+    "color": "#001f5c",
+    "title": "simple_model — schema-driven project orchestrator"
+  },
+  "contributes": {
+    "commands": [
+      { "command": "simple_model.initProject",      "title": "Init: scaffold struct.json from template…", "category": "simple_model", "icon": "$(add)" },
+      { "command": "simple_model.validateStruct",    "title": "Validate struct.json",                          "category": "simple_model", "icon": "$(check)" },
+      { "command": "simple_model.planGenerate",      "title": "Plan: dry-run generate",                       "category": "simple_model", "icon": "$(preview)" },
+      { "command": "simple_model.generateAll",       "title": "Generate: all targets",                        "category": "simple_model", "icon": "$(play)" },
+      { "command": "simple_model.generateTarget",    "title": "Generate: specific target…",                  "category": "simple_model", "icon": "$(play)" },
+      { "command": "simple_model.statusReport",      "title": "Status: project report",                       "category": "simple_model", "icon": "$(dashboard)" },
+      { "command": "simple_model.nextTodo",          "title": "AI: pick next todo",                          "category": "simple_model", "icon": "$(arrow-right)" },
+      { "command": "simple_model.claimTodo",         "title": "AI: claim todo…",                             "category": "simple_model", "icon": "$(person)" },
+      { "command": "simple_model.completeTodo",      "title": "AI: complete todo…",                          "category": "simple_model", "icon": "$(pass)" },
+      { "command": "simple_model.resetTodo",         "title": "AI: reset todo…",                             "category": "simple_model", "icon": "$(discard)" },
+      { "command": "simple_model.explainComponent",  "title": "Explain: component…",                          "category": "simple_model", "icon": "$(info)" },
+      { "command": "simple_model.openAgentsMd",      "title": "Open: AGENTS.md",                             "category": "simple_model", "icon": "$(file-text)" },
+      { "command": "simple_model.openDevQueue",      "title": "Open: dev_queue.md",                           "category": "simple_model", "icon": "$(list-tree)" },
+      { "command": "simple_model.refreshTree",       "title": "Refresh simple_model tree",                   "category": "simple_model", "icon": "$(refresh)" },
+      { "command": "simple_model.runPreFlight",      "title": "Pre-flight: regenerate AI context",            "category": "simple_model", "icon": "$(sync)" }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "simple_model",
+          "title": "simple_model",
+          "icon": "$(project)"
+        }
+      ]
+    },
+    "views": {
+      "simple_model": [
+        {
+          "id": "simple_model.tree",
+          "name": "Project",
+          "when": "workspaceContains:struct.json"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "simple_model.tree",
+        "contents": "No struct.json found in this workspace.\n[Init from template](command:simple_model.initProject)"
+      }
+    ],
+    "configuration": {
+      "title": "simple_model",
+      "properties": {
+        "simple_model.bootstrapPath": {
+          "type": "string",
+          "default": "${workspaceFolder}/bootstrap.sh",
+          "description": "Path to bootstrap.sh (relative to workspaceFolder or absolute)."
+        },
+        "simple_model.structPath": {
+          "type": "string",
+          "default": "${workspaceFolder}/struct.json",
+          "description": "Path to struct.json (the project descriptor)."
+        },
+        "simple_model.structSchemaPath": {
+          "type": "string",
+          "default": "${workspaceFolder}/struct.schema.json",
+          "description": "Path to struct.schema.json (JSON Schema for validation)."
+        },
+        "simple_model.outputDir": {
+          "type": "string",
+          "default": "${workspaceFolder}/generated",
+          "description": "Where .ai/, .bootstrap/, generated code, etc. land."
+        },
+        "simple_model.preflight.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-regenerate .ai/ before AI workflow commands (--next/--claim/--complete/--reset)."
+        },
+        "simple_model.preflight.onSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-preflight on struct.json save."
+        },
+        "simple_model.preflight.targets": {
+          "type": "string",
+          "default": "agents,context,queue",
+          "description": "What pre-flight regenerates (comma-separated targets)."
+        },
+        "simple_model.tree.todoClickAction": {
+          "type": "string",
+          "enum": ["explain", "claim"],
+          "default": "explain",
+          "description": "Action when clicking a todo node in the tree."
+        },
+        "simple_model.tree.showModules": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Modules branch in the tree."
+        },
+        "simple_model.tree.showWaves": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Waves branch in the tree."
+        },
+        "simple_model.statusBar.summaryTemplate": {
+          "type": "string",
+          "default": "wave {current}/{total} · {pending} pending · {in_progress} in progress · {done} done",
+          "description": "Status bar text. Tokens: {current} {total} {pending} {in_progress} {done} {drift}."
+        },
+        "simple_model.cli.timeoutMs": {
+          "type": "number",
+          "default": 120000,
+          "description": "Kill bootstrap if it hangs longer than this (ms)."
+        },
+        "simple_model.validation.realTime": {
+          "type": "boolean",
+          "default": true,
+          "description": "Live diagnostics as you edit struct.json."
+        },
+        "simple_model.validation.onSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Re-validate on struct.json save."
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "simple_model.validateStruct",
+          "when": "resourceFilename == 'struct.json'",
+          "group": "simple_model"
+        },
+        {
+          "command": "simple_model.planGenerate",
+          "when": "resourceFilename == 'struct.json'",
+          "group": "simple_model"
+        },
+        {
+          "command": "simple_model.explainComponent",
+          "when": "resourceFilename == 'struct.json'",
+          "group": "simple_model"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "simple_model.refreshTree",
+          "when": "view == simple_model.tree",
+          "group": "navigation"
+        },
+        {
+          "command": "simple_model.runPreFlight",
+          "when": "view == simple_model.tree",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "simple_model.explainComponent",
+          "when": "view == simple_model.tree && viewItem =~ /^(component|todo)$/",
+          "group": "inline"
+        },
+        {
+          "command": "simple_model.claimTodo",
+          "when": "view == simple_model.tree && viewItem == 'todo-pending'",
+          "group": "inline"
+        },
+        {
+          "command": "simple_model.completeTodo",
+          "when": "view == simple_model.tree && viewItem == 'todo-in-progress'",
+          "group": "inline"
+        },
+        {
+          "command": "simple_model.resetTodo",
+          "when": "view == simple_model.tree && viewItem =~ /^todo-(in-progress|done)$/",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "package": "npm run compile && vsce package --no-dependencies",
+    "lint": "tsc --noEmit",
+    "test": "node --test dist/test/**/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0",
+    "vsce": "^2.15.0"
+  },
+  "dependencies": {
+    "ajv": "^8.17.0",
+    "ajv-formats": "^3.0.1",
+    "jsonc-parser": "^3.2.0"
+  }
+}
