@@ -57,14 +57,14 @@ export function registerDriftCheck(ctx: vscode.ExtensionContext, deps: CommandDe
         if (!anyDrift) {
             vscode.window.setStatusBarMessage('simple_model: no drift', 4000);
             // Refresh UI surfaces (status bar shows the in-sync colour now).
-            deps.statusBar.update();
+            deps.dashboard.update();
             deps.tree.refresh();
             return;
         }
 
         const driftCount = reports.filter((rep) => rep.drifted).length;
         vscode.window.setStatusBarMessage(`simple_model: drift detected (${driftCount})`, 6000);
-        deps.statusBar.update();
+        deps.dashboard.update();
 
         // Offer the obvious next action.
         const choice = await vscode.window.showWarningMessage(

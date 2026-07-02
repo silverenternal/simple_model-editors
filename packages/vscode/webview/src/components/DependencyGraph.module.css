@@ -1,0 +1,53 @@
+.container {}
+
+.empty {
+  color: var(--muted);
+  font-size: 11px;
+  font-style: italic;
+  padding: 8px 0;
+}
+
+.svg {
+  width: 100%;
+  height: 160px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: block;
+}
+
+.edge {
+  stroke: var(--border);
+  stroke-width: 1;
+  fill: none;
+}
+
+.node {
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.node:hover {
+  opacity: 0.8;
+}
+
+.actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.btn {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  cursor: pointer;
+  font-family: var(--font-family);
+}
+
+.btn:hover {
+  background: var(--hover);
+}

@@ -1,6 +1,7 @@
 node_modules/**
 src/**
 test/**
+webview/**
 .eslintrc*
 tsconfig.json
 esbuild.config.mjs

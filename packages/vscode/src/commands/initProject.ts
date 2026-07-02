@@ -20,7 +20,7 @@ export function registerInitProject(ctx: vscode.ExtensionContext, deps: CommandD
         } else {
             vscode.window.showInformationMessage(`simple_model: project initialised from template "${template}"`);
             deps.tree.refresh();
-            deps.statusBar.update();
+            deps.dashboard.update();
         }
     }));
 }

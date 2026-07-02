@@ -6,7 +6,7 @@ import type { CommandDeps } from './index';
 export function registerRefreshTree(ctx: vscode.ExtensionContext, deps: CommandDeps): void {
     ctx.subscriptions.push(vscode.commands.registerCommand(CMD.refreshTree, () => {
         deps.tree.refresh();
-        deps.statusBar.update();
-        deps.logger.debug('tree + status bar refreshed');
+        deps.dashboard.update();
+        deps.logger.debug('tree + sidebar refreshed');
     }));
 }

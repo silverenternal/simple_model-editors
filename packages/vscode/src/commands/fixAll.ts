@@ -41,7 +41,7 @@ export function registerFixAll(ctx: vscode.ExtensionContext, deps: CommandDeps):
         if (result.stdout) ch.append(result.stdout);
         if (result.stderr) ch.append(result.stderr);
 
-        deps.statusBar.update();
+        deps.dashboard.update();
         deps.tree.refresh();
 
         if (!result.ok) {

@@ -10,7 +10,7 @@ export function registerRunPreFlight(ctx: vscode.ExtensionContext, deps: Command
         if (r === 0) {
             vscode.window.showInformationMessage(`simple_model: pre-flight regenerated ${targets}`);
             deps.tree.refresh();
-            deps.statusBar.update();
+            deps.dashboard.update();
         } else {
             vscode.window.showErrorMessage(`simple_model: pre-flight failed (exit ${r})`);
         }

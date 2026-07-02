@@ -101,7 +101,7 @@ export function registerMigrateSchema(ctx: vscode.ExtensionContext, deps: Comman
             `simple_model: migrated ${from} → ${to} (${changeCount} change(s) applied)`,
         );
         deps.tree.refresh();
-        deps.statusBar.update();
+        deps.dashboard.update();
 
         // Touch validator caches by re-reading struct.json. We ignore the
         // result — the validator re-runs on the next save/change anyway.

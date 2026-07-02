@@ -40,7 +40,7 @@ export function registerResetTodo(ctx: vscode.ExtensionContext, deps: CommandDep
         if (r === 0) {
             vscode.window.showInformationMessage(`simple_model: reset ${todoId}`);
             deps.tree.refresh();
-            deps.statusBar.update();
+            deps.dashboard.update();
         } else {
             vscode.window.showErrorMessage(`simple_model: reset failed (exit ${r})`);
         }

@@ -1,0 +1,28 @@
+{
+  "name": "test-icon",
+  "displayName": "Test Icon",
+  "version": "0.0.1",
+  "publisher": "test",
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "test-container",
+          "title": "Test",
+          "icon": "icons/test.svg"
+        }
+      ]
+    },
+    "views": {
+      "test-container": [
+        {
+          "id": "testView",
+          "name": "Test View"
+        }
+      ]
+    }
+  }
+}

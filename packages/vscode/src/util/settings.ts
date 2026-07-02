@@ -16,11 +16,9 @@ export interface SimpleModelSettings {
         showModules: boolean;
         showWaves: boolean;
     };
-    statusBar: {
-        summaryTemplate: string;
-    };
     cli: {
         timeoutMs: number;
+        bashPath: string;
     };
     validation: {
         realTime: boolean;
@@ -58,11 +56,9 @@ export function loadSettings(): SimpleModelSettings {
             showModules: get('tree.showModules', true),
             showWaves: get('tree.showWaves', true),
         },
-        statusBar: {
-            summaryTemplate: get('statusBar.summaryTemplate', 'wave {current}/{total} · {pending} pending · {in_progress} in progress · {done} done'),
-        },
         cli: {
             timeoutMs: get('cli.timeoutMs', 120000),
+            bashPath: get('cli.bashPath', ''),
         },
         validation: {
             realTime: get('validation.realTime', true),

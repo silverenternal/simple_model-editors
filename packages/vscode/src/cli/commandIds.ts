@@ -25,6 +25,24 @@ export const CMD = {
     checkImpl:       'simple_model.checkImpl',
     checkAll:        'simple_model.checkAll',
     migrateSchema:   'simple_model.migrateSchema',
+
+    // Pre-flight control
+    cancelPreflight: 'simple_model.cancelPreflight',
+
+    // Phase 4: Live Canvas
+    openCanvas:      'simple_model.openCanvas',
+
+    // Phase 4: Real-Time Preview
+    openPreview:     'simple_model.openPreview',
+
+    // Phase 4: Auto Test Panel
+    openTestPanel:   'simple_model.openTestPanel',
+
+    // Phase 4: AI Companion (sidebar integrated)
+    openCompanion:   'simple_model.openCompanion',
+
+    // Phase 4: 3D Dependency Graph
+    openGraph3d:     'simple_model.openGraph3d',
 } as const;
 
 export type CommandId = typeof CMD[keyof typeof CMD];

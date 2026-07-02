@@ -1,0 +1,117 @@
+.container {}
+
+.ringRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ring {
+  width: 56px;
+  height: 56px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ringSvg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.ringBg {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 4;
+}
+
+.ringFill {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.ringText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.wave {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.detail {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.health {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.health.healthy {
+  background: rgba(78, 201, 176, 0.15);
+  color: var(--green);
+}
+
+.health.warning {
+  background: rgba(215, 186, 125, 0.15);
+  color: var(--yellow);
+}
+
+.health.error {
+  background: rgba(244, 71, 71, 0.15);
+  color: var(--red);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+}
+
+.value {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.value.accent { color: var(--accent); }
+.value.green { color: var(--green); }
+.value.yellow { color: var(--yellow); }
+
+.label {
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 2px;
+}

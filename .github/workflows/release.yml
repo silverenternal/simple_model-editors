@@ -8,6 +8,8 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
 
     steps:
       - name: Checkout
@@ -32,7 +34,7 @@ jobs:
 
       - name: Package VSIX
         working-directory: packages/vscode
-        run: npx vsce package --no-dependencies
+        run: npx @vscode/vsce package --no-dependencies
 
       - name: Upload VSIX as release asset
         uses: softprops/action-gh-release@v2
@@ -45,9 +47,7 @@ jobs:
       - name: Publish to VSCode Marketplace (optional)
         if: ${{ env.VSCE_PAT != '' }}
         working-directory: packages/vscode
-        run: npx vsce publish --no-dependencies -p $VSCE_PAT
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npx @vscode/vsce publish --no-dependencies -p $VSCE_PAT
         continue-on-error: true
 
       - name: Notice — VSCE_PAT not set, skipping publish

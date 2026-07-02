@@ -1,0 +1,61 @@
+.container {}
+
+.subsection {
+  margin-bottom: 8px;
+}
+
+.subsectionTitle {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--yellow);
+  margin-bottom: 4px;
+}
+
+.recommendation {
+  font-size: 10px;
+  padding: 6px 8px;
+  background: rgba(86, 156, 214, 0.08);
+  border: 1px solid rgba(86, 156, 214, 0.2);
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.item {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 4px 8px;
+  background: var(--card-bg);
+  border-radius: 4px;
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: border-color 0.15s;
+}
+
+.item:hover {
+  border-color: var(--accent);
+}
+
+.itemId {
+  font-weight: 600;
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+.itemTitle {
+  color: var(--fg);
+}
+
+.blockedBy {
+  color: var(--muted);
+}
+
+.empty {
+  font-size: 10px;
+  color: var(--muted);
+  font-style: italic;
+  padding: 4px 0;
+}

@@ -22,7 +22,7 @@ export function registerGenerateTarget(ctx: vscode.ExtensionContext, deps: Comma
         if (r === 0) {
             vscode.window.showInformationMessage(`simple_model: target "${pick.label}" generated`);
             deps.tree.refresh();
-            deps.statusBar.update();
+            deps.dashboard.update();
         } else {
             vscode.window.showErrorMessage(`simple_model: generate target failed (exit ${r})`);
         }

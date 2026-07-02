@@ -47,7 +47,7 @@ export function registerCompleteTodo(ctx: vscode.ExtensionContext, deps: Command
         if (r === 0) {
             vscode.window.showInformationMessage(`simple_model: completed ${todoId}`);
             deps.tree.refresh();
-            deps.statusBar.update();
+            deps.dashboard.update();
         } else {
             vscode.window.showErrorMessage(`simple_model: complete failed (exit ${r})`);
         }

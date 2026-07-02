@@ -1,6 +1,9 @@
 // src/views/treeView/simpleModelTreeProvider.ts
 //
 // TreeDataProvider for the "simple_model" activity-bar view.
+// Tree structure aligns with TodoBoard.groups (by wave).
+// Each todo node carries structured metadata (blocks, progress).
+//
 // Branches:
 //   - Status (drift + pre-flight summary)
 //   - Waves (read from .ai/dev_queue.json; each wave -> status groups)

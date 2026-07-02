@@ -16,7 +16,7 @@ export function registerGenerateAll(ctx: vscode.ExtensionContext, deps: CommandD
         if (r === 0) {
             vscode.window.showInformationMessage('simple_model: all targets generated');
             deps.tree.refresh();
-            deps.statusBar.update();
+            deps.dashboard.update();
         } else {
             vscode.window.showErrorMessage(`simple_model: generate failed (exit ${r})`);
         }

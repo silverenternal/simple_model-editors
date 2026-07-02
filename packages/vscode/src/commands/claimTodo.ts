@@ -41,7 +41,7 @@ export function registerClaimTodo(ctx: vscode.ExtensionContext, deps: CommandDep
         if (r === 0) {
             vscode.window.showInformationMessage(`simple_model: claimed ${todoId}`);
             deps.tree.refresh();
-            deps.statusBar.update();
+            deps.dashboard.update();
         } else {
             vscode.window.showErrorMessage(`simple_model: claim failed (exit ${r})`);
         }
