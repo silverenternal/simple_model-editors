@@ -24,6 +24,10 @@ jobs:
         working-directory: packages/vscode
         run: npm ci
 
+      - name: Install webview dependencies
+        working-directory: packages/vscode/webview
+        run: npm ci
+
       - name: Type check
         working-directory: packages/vscode
         run: npx tsc --noEmit
