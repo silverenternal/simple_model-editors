@@ -126,7 +126,7 @@
         {
           "id": "simple-model",
           "title": "simple_model",
-          "icon": "icons/simple-model.svg"
+          "icon": "$(dashboard)"
         }
       ]
     },
